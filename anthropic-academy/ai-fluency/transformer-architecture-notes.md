@@ -1,12 +1,12 @@
 # Transformer Architecture & Scaling Deep Dive
 
-**Sources:** Lesson 4 (*Generative AI fundamentals*), *Attention Is All You Need* (2017), and *The Annotated Transformer* (Alexander Rush / Harvard NLP)  
+**Sources:** Lesson 4 (*Generative AI fundamentals*), *Attention Is All You Need* (2017), and *The Annotated Transformer* (Alexander Rush / Harvard NLP) 
 **Date:** 2026-11-24
 
 ## Why Transformers Replaced RNNs
 - Earlier recurrent models (RNNs) processed text strictly sequentially left-to-right, causing:
-  - **Long-range memory decay** over long paragraphs.
-  - **Sequential training bottlenecks** that could not fully exploit parallel hardware.
+ - **Long-range memory decay** over long paragraphs.
+ - **Sequential training bottlenecks** that could not fully exploit parallel hardware.
 - **Self-Attention** computes attention weights between every token and all other tokens simultaneously in a constant number of path-length operations, using **Multi-Head Attention** to preserve resolution across different relationship types.
 
 ## Hardware & Scaling Laws

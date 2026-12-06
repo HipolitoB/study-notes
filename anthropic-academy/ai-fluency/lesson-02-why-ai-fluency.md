@@ -1,6 +1,6 @@
 # Lesson 2: Why Do We Need AI Fluency?
 
-**Course:** AI Fluency: Framework and foundations (Anthropic Academy)  
+**Course:** AI Fluency: Framework and foundations (Anthropic Academy) 
 **Date:** 2026-11-24
 
 ## Key Takeaways

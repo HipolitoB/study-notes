@@ -45,22 +45,22 @@ The Claude Platform serves as the developer backend for deploying Claude models 
 ### Architectural Model: Primitives, Infrastructure, Controls
 
 - **Primitives (Building Blocks):** Core developer features executed via direct API operations.
-    - Messages API for foundational input/output orchestration.
-    - Deterministic JSON schema tool use and function calling.
-    - Direct file attachments and native multimodal document processing.
-    - Built-in dynamic tools: Web search, sandboxed code execution, and web fetch.
-    - Standardized interoperability through Model Context Protocol (MCP) endpoints and packaged skills.
+ - Messages API for foundational input/output orchestration.
+ - Deterministic JSON schema tool use and function calling.
+ - Direct file attachments and native multimodal document processing.
+ - Built-in dynamic tools: Web search, sandboxed code execution, and web fetch.
+ - Standardized interoperability through Model Context Protocol (MCP) endpoints and packaged skills.
 - **Infrastructure (Execution & Scaling Layer):** Backend systems that allow applications to transition from experimental prototypes to resilient high-throughput enterprise pipelines.
-    - Managed agent orchestration engines and background tasks.
-    - Resilience mechanisms including backoff strategies, idempotency keys, and asynchronous request queues.
-    - Latency and cost-reduction systems like Prompt Caching.
-    - Multi-turn context state management, vector retrieval integration, and persistent memory stores.
-    - Deep observability hooks for tracing execution steps and end-to-end latency.
+ - Managed agent orchestration engines and background tasks.
+ - Resilience mechanisms including backoff strategies, idempotency keys, and asynchronous request queues.
+ - Latency and cost-reduction systems like Prompt Caching.
+ - Multi-turn context state management, vector retrieval integration, and persistent memory stores.
+ - Deep observability hooks for tracing execution steps and end-to-end latency.
 - **Controls (Governance & Quality Assurance):** Operational levers ensuring reliability, financial compliance, and data governance.
-    - Comprehensive request inspection, token utilization trends, and execution logs.
-    - Systematic automated evals for regression testing and continuous model validation.
-    - Role-based access control (RBAC), environment isolation, and scoped API key permissions.
-    - Hard spend caps, automated rate limiting, and cost-allocation tagging.
+ - Comprehensive request inspection, token utilization trends, and execution logs.
+ - Systematic automated evals for regression testing and continuous model validation.
+ - Role-based access control (RBAC), environment isolation, and scoped API key permissions.
+ - Hard spend caps, automated rate limiting, and cost-allocation tagging.
 
 ### Anatomy of `client.messages.create`
 
@@ -82,16 +82,16 @@ In international logistics, shipment clearing delays often stem from simple cler
 
 1. **Intake & Pre-Validation:** An incoming procurement notice or invoice extract is passed to an asynchronous Python intake worker.
 1. **Execution via `client.messages.create`:**
-    - **Target Model:** `claude-haiku-4-5` is selected for rapid execution and deterministic parsing.
-    - **System Persona & Rules:** The system parameter enforces strict international trade checks, specifically verifying:
-        - Compliance with Incoterms 2020 rules (e.g., verifying whether freight-forwarder charges match terms like FOB, DDP, or CIF).
-        - Currency validity according to official ISO 4217 standard codes (e.g., rejecting ambiguous currency symbols like '$' in favor of USD, CAD, or AUD).
-        - Structured issue extraction formatting (requiring a standard summary, error classification, and reference identifiers).
-    - **Guardrails (`max_tokens`):** Constrained to a tight ceiling (e.g., 512 tokens) to force concise exception reporting and avoid verbose prose generation.
+ - **Target Model:** `claude-haiku-4-5` is selected for rapid execution and deterministic parsing.
+ - **System Persona & Rules:** The system parameter enforces strict international trade checks, specifically verifying:
+ - Compliance with Incoterms 2020 rules (e.g., verifying whether freight-forwarder charges match terms like FOB, DDP, or CIF).
+ - Currency validity according to official ISO 4217 standard codes (e.g., rejecting ambiguous currency symbols like '$' in favor of USD, CAD, or AUD).
+ - Structured issue extraction formatting (requiring a standard summary, error classification, and reference identifiers).
+ - **Guardrails (`max_tokens`):** Constrained to a tight ceiling (e.g., 512 tokens) to force concise exception reporting and avoid verbose prose generation.
 1. **Downstream Routing & Escalation:**
-    - **Standard Case (Clean Data):** Direct database insertion into the procurement ERP via REST connector.
-    - **Clerical Discrepancy:** The intake helper generates an automated discrepancy draft directly to the supplier's logistics contact citing the mismatched purchase order number and missing bill-of-lading fields.
-    - **Complex Legal/Tariff Conflict:** If an HS code mismatch or valuation dispute is flagged, the intake pipeline bypasses standard automation and routes the raw payload to an extended reasoning model (`claude-sonnet-4-5` or `claude-opus-4-5`) with extended thinking enabled for in-depth customs litigation analysis.
+ - **Standard Case (Clean Data):** Direct database insertion into the procurement ERP via REST connector.
+ - **Clerical Discrepancy:** The intake helper generates an automated discrepancy draft directly to the supplier's logistics contact citing the mismatched purchase order number and missing bill-of-lading fields.
+ - **Complex Legal/Tariff Conflict:** If an HS code mismatch or valuation dispute is flagged, the intake pipeline bypasses standard automation and routes the raw payload to an extended reasoning model (`claude-sonnet-4-5` or `claude-opus-4-5`) with extended thinking enabled for in-depth customs litigation analysis.
 
 
 ## Lesson 2: Your First API Call
@@ -131,7 +131,7 @@ In international logistics, shipment clearing delays often stem from simple cler
 
 - **Curate Eval Set:** Build a lightweight eval set of 20–30 representative examples from your actual workload and define what "good" output looks like.
 - **Bottom-Up Testing:** Test from the bottom tier upward: run examples through Haiku first (if quality holds, ship it and save cost), step up to Sonnet if needed, and reach for Opus (or Fable) only when the task demands it.
-- **Latency & Token Profiling:** Measure latency (`Date.now() - start`) and inspect `response.usage` (`input_tokens` and `output_tokens`, which determine billing) side by side across models.
+- **Latency & Token Profiling:** Measure latency (`Date.now - start`) and inspect `response.usage` (`input_tokens` and `output_tokens`, which determine billing) side by side across models.
 
 ### Multi-Model Routing in Production (Trade & Supply Chain Case Scenario)
 
@@ -153,9 +153,9 @@ Rather than hard-coding a single model for an entire application, route tasks by
 - **Environment Setup:** Python 3.10+ with `anthropic` and `python-dotenv` (`load_dotenv(".env.local")`).
 - **Tool Definitions:** `tools` list specifying `name`, `description`, and JSON Schema `input_schema`.
 - **Switching on `response.stop_reason`:**
-    - **"end\_turn":** Claude has finished; extract and return text blocks from `response.content` and `break`.
-    - **"tool\_use":** Iterate through `tool_use` blocks in `response.content`, execute each local tool, build `{"type": "tool_result", "tool_use_id": block.id, "content": result}` blocks, append both `{"role": "assistant", "content": response.content}` and `{"role": "user", "content": tool_results}` to `messages`, and continue the loop.
-    - **Any other `stop_reason` (such as "max\_tokens" or "refusal"):** Log and `break` immediately—because `messages` did not change, continuing the loop would repeatedly send and pay for the identical request.
+ - **"end\_turn":** Claude has finished; extract and return text blocks from `response.content` and `break`.
+ - **"tool\_use":** Iterate through `tool_use` blocks in `response.content`, execute each local tool, build `{"type": "tool_result", "tool_use_id": block.id, "content": result}` blocks, append both `{"role": "assistant", "content": response.content}` and `{"role": "user", "content": tool_results}` to `messages`, and continue the loop.
+ - **Any other `stop_reason` (such as "max\_tokens" or "refusal"):** Log and `break` immediately—because `messages` did not change, continuing the loop would repeatedly send and pay for the identical request.
 
 ### Scaling the Loop to Production (Trade, Customs & ERP Compliance Case Scenario)
 
@@ -173,14 +173,14 @@ Rather than hard-coding a single model for an entire application, route tasks by
 
 - Exposing multiple distinct tools lets Claude choose which tool(s) to call and in what order based on their descriptions, dispatching on `block.name` in your handler (e.g., a `switch` statement or dictionary lookup) whenever `response.stop_reason === "tool_use"`.
 
-### Collapsing Boilerplate with the SDK Tool Runner (`betaZodTool()` + `toolRunner`)
+### Collapsing Boilerplate with the SDK Tool Runner (`betaZodTool` + `toolRunner`)
 
 - Available in beta across Claude SDKs (TypeScript, Python, Ruby, C\#, Go, Java, PHP), the Tool Runner eliminates manual `while` loops, `stop_reason` branching, and handwritten JSON schemas.
-- In TypeScript, `betaZodTool()` pairs each tool's `name`, `description`, Zod `inputSchema` (Zod 3.25.0+), and `run` handler, and awaiting `client.beta.messages.toolRunner(...)` runs the entire tool ping-pong internally until returning the final message.
+- In TypeScript, `betaZodTool` pairs each tool's `name`, `description`, Zod `inputSchema` (Zod 3.25.0+), and `run` handler, and awaiting `client.beta.messages.toolRunner(...)` runs the entire tool ping-pong internally until returning the final message.
 
 ### Applied International Trade / Supply Chain Case Scenario
 
-- Wrapping existing trade-compliance and ERP functions (`lookup_taric_duty`, `search_incoterms_rules`, `check_po_line_items`) as thin `betaZodTool()` (or Python `@beta_tool`) definitions inside a landed-cost & customs audit agent so Claude autonomously queries tariff schedules and PO records and cites specific HS/TARIC rules in every discrepancy finding.
+- Wrapping existing trade-compliance and ERP functions (`lookup_taric_duty`, `search_incoterms_rules`, `check_po_line_items`) as thin `betaZodTool` (or Python `@beta_tool`) definitions inside a landed-cost & customs audit agent so Claude autonomously queries tariff schedules and PO records and cites specific HS/TARIC rules in every discrepancy finding.
 
 ## **Lesson 6: What is Thinking?**
 
@@ -333,9 +333,9 @@ Rather than hard-coding a single model for an entire application, route tasks by
 ### Anatomy of an Effective Implementation Prompt (File + Pattern + End State)
 
 - A single high-leverage prompt names three things:
-    - **The file:** The file you want changed (e.g., `weather.ts` or `tariff_audit.ts`).
-    - **The pattern:** The pattern you want used (e.g., Zod tool definitions with `betaZodTool()` + SDK `toolRunner`).
-    - **The end state:** The end state you expect (e.g., filling in stubbed functions against existing types, appending an execution call at the bottom, running the script, and patching any errors in place).
+ - **The file:** The file you want changed (e.g., `weather.ts` or `tariff_audit.ts`).
+ - **The pattern:** The pattern you want used (e.g., Zod tool definitions with `betaZodTool` + SDK `toolRunner`).
+ - **The end state:** The end state you expect (e.g., filling in stubbed functions against existing types, appending an execution call at the bottom, running the script, and patching any errors in place).
 
 ### The Repeatable Claude API Shape & Review Workflow
 
@@ -344,4 +344,4 @@ Rather than hard-coding a single model for an entire application, route tasks by
 
 ### Applied International Trade / Supply Chain Case Scenario
 
-- Stubbing a TypeScript customs-and-landed-cost module (`landed_cost_agent.ts`) with typed signatures for `lookupTaricDuty(hsCode, origin)` and `runLandedCostAudit(shipmentId)` using `@anthropic-ai/sdk`, invoking `/claude-api` (or letting Claude Code auto-detect the SDK), prompting with the target file, `betaZodTool()` + `toolRunner` pattern, and expected end state, and reviewing the generated diff to verify Zod validation and tariff edge cases.
+- Stubbing a TypeScript customs-and-landed-cost module (`landed_cost_agent.ts`) with typed signatures for `lookupTaricDuty(hsCode, origin)` and `runLandedCostAudit(shipmentId)` using `@anthropic-ai/sdk`, invoking `/claude-api` (or letting Claude Code auto-detect the SDK), prompting with the target file, `betaZodTool` + `toolRunner` pattern, and expected end state, and reviewing the generated diff to verify Zod validation and tariff edge cases.

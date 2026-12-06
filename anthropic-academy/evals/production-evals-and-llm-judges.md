@@ -1,6 +1,6 @@
 # Production Evals, LLM Judges & Regression Testing
 
-**Course:** Anthropic Academy — Introduction to Evals / Building with the Claude API  
+**Course:** Anthropic Academy — Introduction to Evals / Building with the Claude API 
 **Date:** 2026-11-26
 
 ## Key Scenarios & Takeaways

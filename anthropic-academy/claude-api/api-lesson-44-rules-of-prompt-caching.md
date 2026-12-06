@@ -1,6 +1,6 @@
 # Lesson 44: Rules of prompt caching
 
-**Curs:** Building with the Claude API (Anthropic Academy — Lliçó 44 de 67)  
+**Curs:** Building with the Claude API (Anthropic Academy — Lliçó 44 de 67) 
 **Data:** 2026-11-27
 
 ## Conceptes clau
@@ -12,40 +12,40 @@
 ## Estructura en Python (`cache_control`)
 ```python
 response = client.messages.create(
-    model=model,
-    max_tokens=1000,
-    # 1. Es processa primer: eines
-    tools=[
-        {
-            **my_tool_schema,
-            "cache_control": {"type": "ephemeral"},
-        }
-    ],
-    # 2. Es processa segon: system prompt
-    system=[
-        {
-            "type": "text",
-            "text": long_system_instructions,
-            "cache_control": {"type": "ephemeral"},
-        }
-    ],
-    # 3. Es processa tercer: missatges
-    messages=[
-        {
-            "role": "user",
-            "content": [
-                {
-                    "type": "text",
-                    "text": large_static_context,
-                    "cache_control": {"type": "ephemeral"},
-                },
-                {
-                    "type": "text",
-                    "text": "Quina és la conclusió principal?",
-                },
-            ],
-        }
-    ],
+ model=model,
+ max_tokens=1000,
+ # 1. Es processa primer: eines
+ tools=[
+ {
+ **my_tool_schema,
+ "cache_control": {"type": "ephemeral"},
+ }
+ ],
+ # 2. Es processa segon: system prompt
+ system=[
+ {
+ "type": "text",
+ "text": long_system_instructions,
+ "cache_control": {"type": "ephemeral"},
+ }
+ ],
+ # 3. Es processa tercer: missatges
+ messages=[
+ {
+ "role": "user",
+ "content": [
+ {
+ "type": "text",
+ "text": large_static_context,
+ "cache_control": {"type": "ephemeral"},
+ },
+ {
+ "type": "text",
+ "text": "Quina és la conclusió principal?",
+ },
+ ],
+ }
+ ],
 )
 
 print(response.usage.cache_creation_input_tokens)
