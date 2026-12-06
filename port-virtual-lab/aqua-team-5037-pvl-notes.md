@@ -1,6 +1,6 @@
 # Port Virtual Lab (`261127PVL`) — PVL Team (``) Operational Study Notes
 
-Consolidated study and workflow notes from **Port Virtual Lab (Escola Europea - Intermodal Transport)** (`Click & Cargo ERP v4.104.0`), synthesizing **Treball_Port_Info**, **Aqua_Team_5037_Common_Work_File_V2**, and the **Electronic Trade Documents & eBL Masterclass**.
+Consolidated study and workflow notes from **Port Virtual Lab (Escola Europea - Intermodal Transport)** (`Click & Cargo ERP v4.104.0`), synthesizing **Treball_Port_Info**, **PVL_Common_Work_File_V2**, and the **Electronic Trade Documents & eBL Masterclass**.
 
 ---
 
@@ -62,5 +62,5 @@ Key takeaways from **Jaime Paz** *(Head of Customer Service Spain & Data CoE Lea
 
 ## 5. Session 5 & Final Presentation Blueprint (`PVL Team` · Order #6)
 
-- **Pitch Deck & Naming Rule:** `Playforwarding Commercial Pitch` (`AQUA TEAM_Final Presentation.pdf`/`.pptx`, 9 slides, 6-minute pitch split cleanly across , , and José Hipólito Baez; contact `aquafuab@playforwarding.com`).
+- **Pitch Deck & Naming Rule:** `Playforwarding Commercial Pitch` (`PVL_Final_Presentation.pdf`/`.pptx`, 9 slides, 6-minute pitch split cleanly including José Hipólito Baez; contact `aquafuab@playforwarding.com`).
 - **9-Slide Flow:** Title (`Playforwarding`, Hospitalet delegation) → Identity/Verticals → Multimodal Services (Maritime FCL, Air CPT, Rail DAP, Customs H1/TARIC, 110% ICC-A) → `VT270103` Case (`1,200` HP laptops, `€480,000`) → Sustainable Decision & Cost/Time/Service Matrix → CO₂e Methodology (**GLEC v3.1/v3.2** & **ISO 14083**) → Digital Tooling (`Click & Cargo v4.104` vs. Python/AI proposals) → Client Value → Closing Pitch & KPIs.
