@@ -1,4 +1,4 @@
-# AI Learning Log & Course Portfolio
+# Study Notes & Course Portfolio
 
 Structured study notes, Python implementations, and daily progress tracking across core AI & data literacy programs—built alongside my CFGS in International Commerce at **Fundació UAB** (Barcelona).
 
